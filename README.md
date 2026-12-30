@@ -3,7 +3,7 @@
 **先优化提示词，给用户看过确认，再执行或发送。**
 **Optimize the prompt first, show it for confirmation, and only then execute or send it.**
 
-一个 Muse Skill：当用户只给一句简短或模糊的任务指令时，先把这句话改写成一份完整的分层提示词，展示给用户确认，确认之后才执行或发送。它适用于任何任务类型——提问、调研、开发、写作、决策、优化、发送消息——是通用型的，不是某个单一场景的模板。
+一套**通用提示词工作流**：当用户只给一句简短或模糊的任务指令时，先把这句话改写成一份完整的分层提示词，展示给用户确认，确认之后才执行或发送。它适用于任何任务类型——提问、调研、开发、写作、决策、优化、发送消息——是通用型的，不是某个单一场景的模板。载体有两种，方法论完全相同：**在 Muse 里以 skill 形式提供（SKILL.md），在其他平台用通用系统提示词（PROMPT.md）**。
 
 ## 它解决什么问题
 
@@ -63,6 +63,7 @@
 ```text
 prompt-optimization-first-skill/
 ├── SKILL.md                                 # skill 本体：方法与规则（口径以此为准）
+├── PROMPT.md                                # 通用系统提示词：给其他平台粘贴使用，内容与 SKILL.md 对应
 ├── skill.yaml                               # skill 元数据：名称、标题、描述
 ├── README.md                                # 本文件：介绍与上手
 ├── LICENSE                                  # MIT
@@ -74,9 +75,20 @@ prompt-optimization-first-skill/
 
 **使用**：装好之后不需要特殊命令。照常给 Muse 一句简短指令，它会先回你一份优化版提示词（附原话和最多三条改动说明）并停下等你确认；你确认或改完确认后，它才执行或发送。想跳过时直接说“直接做”即可。
 
+## 在其他平台怎么用
+
+这套方法论不依赖 Muse 的 skill 机制，任何对话式 AI 都能用，只是装法不同：
+
+- **Muse**：用 skill 方式，见上一节“安装与使用”，本体是 [SKILL.md](SKILL.md)。
+- **通用对话 AI（ChatGPT、Claude、Codex、Gemini 等）**：打开 [PROMPT.md](PROMPT.md)，把全文粘贴为系统提示词或在对话开头作为指令发给它，之后照常下达简短指令即可。PROMPT.md 与 SKILL.md 逐项对应，不是缩水版。
+- **支持自定义指令的工具**：把 PROMPT.md 的全文内容放进该工具的自定义指令、项目指令或 Gems 指令栏，保存后在新对话里照常下指令即可。各工具的指令栏名称和入口位置不尽相同，这里只给通用装法；具体到某个工具的菜单路径未逐一核实，标注为**未验证**，请以该工具当时的界面为准。
+
+各平台上的实际使用效果未逐一实测，标注为**未实测**；方法论本身与 Muse 上的版本完全一致。
+
 ## 与 SKILL.md 的关系
 
 - **SKILL.md 是规范源**：方法、规则、跳过条件、分层推导方式都以 SKILL.md 为准；本 README 只是介绍和上手指南，两者口径冲突时以 SKILL.md 为准。
+- **PROMPT.md 是同一方法论的通用载体**：内容与 SKILL.md 逐项对应，只是改写成可粘贴到任何对话式 AI 的系统提示词，去掉了 Muse 专属机制；两者冲突时仍以 SKILL.md 为准。
 - **references/project-optimization-example.md 是范例源**：项目优化类任务的层级、顺序和口径以这份用户原文范例为准，SKILL.md 和本 README 都不改写它。
 - **skill.yaml 是元数据**：供 Muse 识别和加载这个 skill（名称 `prompt_optimization_first`）。
 
