@@ -1,0 +1,5 @@
+name: prompt_optimization_first
+title: Prompt optimization first
+description: Rewrite the user's short task instructions into a complete layered prompt, show it for confirmation, and only then execute or send it.
+category: Work and knowledge
+include_in_prompt: true
